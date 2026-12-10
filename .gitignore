@@ -29,8 +29,9 @@ wwwroot/lib/
 *.bak
 database/respaldos/
 
-# ===== Recetas PDF generadas en desarrollo =====
-recetas_pdf/
+# ===== Recetas PDF generadas (solo se sube la carpeta vacía) =====
+storage/recetas/*
+!storage/recetas/.gitkeep
 uploads/
 
 # ===== Editores y sistema =====
