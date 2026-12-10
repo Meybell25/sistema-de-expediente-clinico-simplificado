@@ -1,0 +1,26 @@
+# OPCIONAL: levanta PostgreSQL 16 en Docker con la base ya creada.
+#   1. Copia .env.example como .env y pon tu contraseña.
+#   2. docker compose up -d
+# La primera vez ejecuta automáticamente los scripts de database/ (001 a 006).
+# Para empezar de cero:  docker compose down -v  y luego  docker compose up -d
+services:
+  db:
+    image: postgres:16
+    container_name: saludpro-db
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: America/El_Salvador
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - saludpro_datos:/var/lib/postgresql/data
+      - ./database/001_esquemas.sql:/docker-entrypoint-initdb.d/001_esquemas.sql:ro
+      - ./database/002_tablas.sql:/docker-entrypoint-initdb.d/002_tablas.sql:ro
+      - ./database/003_indices.sql:/docker-entrypoint-initdb.d/003_indices.sql:ro
+      - ./database/004_funciones_triggers.sql:/docker-entrypoint-initdb.d/004_funciones_triggers.sql:ro
+      - ./database/005_datos_iniciales.sql:/docker-entrypoint-initdb.d/005_datos_iniciales.sql:ro
+      - ./database/006_datos_prueba.sql:/docker-entrypoint-initdb.d/006_datos_prueba.sql:ro
+
+volumes:
+  saludpro_datos:

@@ -1,0 +1,46 @@
+# ===== .NET / Visual Studio =====
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+TestResults/
+publish/
+*.nupkg
+
+# ===== Configuración con secretos (NUNCA subir) =====
+appsettings.Development.json
+appsettings.Local.json
+*.env
+.env
+!.env.example
+secrets.json
+
+# ===== Frontend =====
+node_modules/
+dist/
+wwwroot/lib/
+
+# ===== Base de datos: respaldos con datos =====
+*.backup
+*.dump
+*.bak
+database/respaldos/
+
+# ===== Recetas PDF generadas en desarrollo =====
+recetas_pdf/
+uploads/
+
+# ===== Editores y sistema =====
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store
+~$*
+*.drawio.bkp
+*.drawio.dtmp
