@@ -5,6 +5,13 @@
 -- deshace (ROLLBACK), así que no cambia tus datos.
 -- Cada prueba imprime OK o FALLO.
 -- =====================================================================
+
+--  ===================================================================== 
+-- PARA EJECUTAR EN LA POWERSHELL (Windows) CON CODIFICACIÓN UTF-8:
+-- chcp 65001
+-- $env:PGCLIENTENCODING = "UTF8"
+-- psql -U postgres -h localhost -d saludpro -f database\pruebas\verificar_reglas.sql
+--  ===================================================================== 
 BEGIN;
 
 CREATE TEMP TABLE _r (prueba TEXT, resultado TEXT);
