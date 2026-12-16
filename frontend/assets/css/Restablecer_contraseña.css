@@ -1,0 +1,260 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-x: hidden;
+  font-family: Nunito, Arial, sans-serif;
+  color: #17314a;
+  background: #0b3450;
+}
+
+/* Círculos del fondo */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: clamp(220px, 36vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #14809a;
+  z-index: -1;
+}
+body::before {
+  top: -14vw;
+  left: -12vw;
+}
+body::after {
+  bottom: -16vw;
+  right: -12vw;
+}
+
+.tarjeta {
+  width: min(1050px, 100%);
+  min-height: 640px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+.acceso {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px clamp(20px, 5vw, 64px);
+}
+
+.logo {
+  width: 230px;
+  border-radius: 24px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 800;
+}
+
+.ayuda {
+  margin: 6px 0 26px;
+  color: #64748b;
+}
+
+form {
+  width: 100%;
+  max-width: 380px;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  margin-bottom: 16px;
+  padding: 0 20px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 30px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo:focus-within {
+  border-color: #14809a;
+  box-shadow: 0 0 0 4px rgba(20, 128, 154, 0.18);
+}
+
+.campo.campo-error {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+}
+
+.campo svg {
+  width: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #64748b;
+  stroke-width: 2;
+}
+
+.campo input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  background: transparent;
+}
+
+.btn-ver {
+  border: 0;
+  background: none;
+  color: #14708a;
+  font: 700 13px Nunito, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.error-texto {
+  min-height: 20px;
+  margin-top: -6px;
+  margin-bottom: 8px;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  padding-left: 16px;
+}
+
+.opciones {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+}
+
+a {
+  color: #14708a;
+  font-weight: 700;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.ingresar {
+  width: 100%;
+  height: 54px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 30px;
+  background: #0e6c8a;
+  color: #fff;
+  font: 800 16px Nunito, Arial, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.ingresar:hover {
+  background: #0a5570;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #14809a;
+  outline-offset: 3px;
+}
+
+.registro {
+  margin-top: 24px;
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* Panel derecho con ilustración */
+.portada {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 44px;
+  color: #fff;
+  background: linear-gradient(to top, #07304c, #14809a);
+}
+
+.ilustracion {
+  align-self: center;
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: auto 0;
+  padding: 18px;
+  border-radius: 50%;
+  background: #eef7fa;
+  box-shadow: 0 0 0 16px rgba(255, 255, 255, 0.1);
+}
+
+.portada span {
+  margin-top: 28px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.portada h2 {
+  margin: 16px 0 10px;
+  font-size: clamp(26px, 3.2vw, 40px);
+  line-height: 1.15;
+}
+
+.portada p {
+  line-height: 1.6;
+}
+
+/* Tablet y celular */
+@media (max-width: 768px) {
+  body {
+    padding: 14px;
+  }
+  .tarjeta {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    max-width: 460px;
+  }
+  .portada {
+    order: -1;
+    min-height: 190px;
+    padding: 24px;
+  }
+  .ilustracion {
+    width: 150px;
+    margin: 0 auto;
+    padding: 8px;
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.1);
+  }
+  .portada span {
+    margin-top: 16px;
+  }
+  .portada h2 {
+    font-size: 24px;
+  }
+  .portada p {
+    display: none;
+  }
+  .acceso {
+    padding: 28px 20px;
+  }
+  .logo {
+    width: 160px;
+  }
+}

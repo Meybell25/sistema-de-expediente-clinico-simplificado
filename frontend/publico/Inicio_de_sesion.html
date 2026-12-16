@@ -55,7 +55,7 @@
 
           <div class="opciones">
             <label><input type="checkbox" name="recordar" /> Recordarme</label>
-            <a href="#">¿Olvidaste tu contraseña?</a>
+            <a href="restablecer_contraseña.html">¿Olvidaste tu contraseña?</a>
           </div>
 
           <button type="submit" class="ingresar">Iniciar sesión</button>
@@ -73,14 +73,6 @@
       </aside>
     </main>
 
-    <script>
-      const clave = document.getElementById("clave");
-      const ver = document.getElementById("ver");
-      ver.addEventListener("click", () => {
-        const oculta = clave.type === "password";
-        clave.type = oculta ? "text" : "password";
-        ver.textContent = oculta ? "Ocultar" : "Ver";
-      });
-    </script>
+    <script src="../assets/js/Inicio_de_sesion.js"></script>
   </body>
 </html>

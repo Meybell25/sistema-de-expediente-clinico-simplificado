@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Salud Pro - Nueva contraseña</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="../assets/css/Restablecer_contraseña.css" />
+  </head>
+  <body>
+    <main class="tarjeta">
+      <section class="acceso">
+        <img
+          class="logo"
+          src="../assets/img/logo_principal.png"
+          alt="Salud Pro"
+        />
+        <h1>Nueva contraseña</h1>
+        <p class="ayuda">Crea una clave segura para recuperar tu acceso</p>
+
+        <form id="form-reset" action="#" method="post">
+          <div class="campo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <input
+              type="password"
+              id="nueva_contrasena"
+              name="nueva_contrasena"
+              placeholder="Nueva contraseña (mín. 8 caracteres)"
+              aria-label="Nueva contraseña"
+              minlength="8"
+              required
+            />
+            <button type="button" class="btn-ver">Ver</button>
+          </div>
+
+          <div class="campo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <input
+              type="password"
+              id="confirmar_contrasena"
+              name="confirmar_contrasena"
+              placeholder="Confirmar contraseña"
+              aria-label="Confirmar contraseña"
+              minlength="8"
+              required
+            />
+            <button type="button" class="btn-ver">Ver</button>
+          </div>
+
+          <p id="mensaje-error" class="error-texto" role="alert"></p>
+
+          <button type="submit" class="ingresar">
+            Guardar nueva contraseña
+          </button>
+        </form>
+
+        <p class="registro">
+          ¿Recordaste tu clave? <a href="inicio_de_sesion.html">Iniciar sesión</a>
+        </p>
+      </section>
+
+      <aside class="portada">
+        <img
+          class="ilustracion"
+          src="../assets/img/doctor_modificado.png"
+          alt="Ilustración médica Salud Pro"
+        />
+        <span>Nueva en Usulután</span>
+        <h2>Tu consulta, a un clic de distancia.</h2>
+        <p>Agenda tus citas y consulta tus recetas desde un solo lugar.</p>
+      </aside>
+    </main>
+
+     <script src="../assets/js/Restablecer_contraseña.js"></script>
+  </body>
+</html>
