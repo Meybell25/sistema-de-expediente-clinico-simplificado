@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Salud Pro - Iniciar sesión</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="../assets/css/inicio_de_sesion.css" />
+  </head>
+  <body>
+    <main class="tarjeta">
+      <section class="acceso">
+        <img
+          class="logo"
+          src="../assets/img/logo_principal.png"
+          alt="Salud Pro"
+        />
+        <h1>Te damos la bienvenida</h1>
+        <p class="ayuda">Ingresa con tu usuario y contraseña</p>
+
+        <form action="#" method="post">
+          <div class="campo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+            </svg>
+            <input
+              type="text"
+              name="usuario"
+              placeholder="Usuario"
+              aria-label="Usuario"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div class="campo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <input
+              type="password"
+              id="clave"
+              name="clave"
+              placeholder="Contraseña"
+              aria-label="Contraseña"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" id="ver">Ver</button>
+          </div>
+
+          <div class="opciones">
+            <label><input type="checkbox" name="recordar" /> Recordarme</label>
+            <a href="#">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button type="submit" class="ingresar">Iniciar sesión</button>
+        </form>
+        <p class="registro">
+          ¿Aún no tienes cuenta? <a href="#">Crear una cuenta</a>
+        </p>
+      </section>
+
+      <aside class="portada">
+        <img class="ilustracion" src="../assets/img/doctor_modificado.png" alt="" />
+        <span>Nueva en Usulután</span>
+        <h2>Tu consulta, a un clic de distancia.</h2>
+        <p>Agenda tus citas y consulta tus recetas desde un solo lugar.</p>
+      </aside>
+    </main>
+
+    <script>
+      const clave = document.getElementById("clave");
+      const ver = document.getElementById("ver");
+      ver.addEventListener("click", () => {
+        const oculta = clave.type === "password";
+        clave.type = oculta ? "text" : "password";
+        ver.textContent = oculta ? "Ocultar" : "Ver";
+      });
+    </script>
+  </body>
+</html>
