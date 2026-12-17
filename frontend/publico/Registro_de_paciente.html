@@ -26,7 +26,9 @@
           <div class="icono-check">✓</div>
           <h2>¡Solicitud recibida!</h2>
           <p>Tu registro está en revisión; Recepción lo aprobará pronto.</p>
-          <a href="Inicio_de_sesion.html" class="ingresar btn-volver">Ir a Iniciar sesión</a>
+          <a href="Inicio_de_sesion.html" class="ingresar btn-volver"
+            >Ir a Iniciar sesión</a
+          >
         </div>
 
         <form id="form-registro" action="#" method="post" novalidate>
@@ -133,7 +135,9 @@
               </div>
 
               <div class="campo campo-etiqueta">
-                <label for="fecha_nacimiento" class="etiqueta-interna">Nacimiento</label>
+                <label for="fecha_nacimiento" class="etiqueta-interna"
+                  >Nacimiento</label
+                >
                 <input
                   type="date"
                   id="fecha_nacimiento"
@@ -203,7 +207,10 @@
                   </div>
 
                   <div class="campo">
-                    <select name="responsable_parentesco" aria-label="Parentesco del responsable">
+                    <select
+                      name="responsable_parentesco"
+                      aria-label="Parentesco del responsable"
+                    >
                       <option value="" disabled selected>Parentesco</option>
                       <option value="Madre">Madre</option>
                       <option value="Padre">Padre</option>
@@ -276,10 +283,23 @@
 
             <!-- CASILLA DE ACEPTACIÓN -->
             <div class="opciones">
-              <label class="check-linea">
+              <div class="check-linea">
                 <input type="checkbox" id="acepto" name="acepto" required />
-                <span>Acepto los términos de uso y la política de privacidad de datos médicos.</span>
-              </label>
+                <span>
+                  <label for="acepto">He leído y acepto los</label>
+                  <button type="button" class="enlace-legal" data-ir="terminos">
+                    Términos de uso
+                  </button>
+                  y la
+                  <button
+                    type="button"
+                    class="enlace-legal"
+                    data-ir="privacidad"
+                  >
+                    Política de privacidad de datos médicos</button
+                  >.
+                </span>
+              </div>
             </div>
           </div>
 
@@ -288,22 +308,35 @@
 
           <!-- BOTONES DE NAVEGACIÓN -->
           <div class="navegacion-pasos">
-            <button type="button" id="btn-anterior" class="btn-nav btn-secundario" hidden>
+            <button
+              type="button"
+              id="btn-anterior"
+              class="btn-nav btn-secundario"
+              hidden
+            >
               ← Anterior
             </button>
-            <button type="button" id="btn-siguiente" class="btn-nav btn-primario">
+            <button
+              type="button"
+              id="btn-siguiente"
+              class="btn-nav btn-primario"
+            >
               Siguiente →
             </button>
             <button type="submit" id="btn-enviar" class="ingresar" hidden>
               Crear cuenta
             </button>
           </div>
-          <p class="tip-teclado">Usa las flechas <strong>←</strong> y <strong>→</strong> o los botones para navegar</p>
+          <p class="tip-teclado">
+            Usa las flechas <strong>←</strong> y <strong>→</strong> o los
+            botones para navegar
+          </p>
         </form>
 
         <div class="enlaces-pie">
           <p class="registro">
-            ¿Ya tienes una cuenta? <a href="Inicio_de_sesion.html">Inicia sesión</a>
+            ¿Ya tienes una cuenta?
+            <a href="Inicio_de_sesion.html">Inicia sesión</a>
           </p>
         </div>
       </section>
@@ -316,9 +349,88 @@
         />
         <span>Ahora en Usulután</span>
         <h2>Tu consulta, a un clic de distancia.</h2>
-        <p>Agenda tus citas y consulta tus recetas médicas desde un solo lugar.</p>
+        <p>
+          Agenda tus citas y consulta tus recetas médicas desde un solo lugar.
+        </p>
       </aside>
     </main>
+
+    <dialog id="dlg-legal" aria-label="Términos y privacidad">
+      <div class="legal-texto">
+        <h2 id="terminos">Términos de uso</h2>
+        <h3>1. Servicio</h3>
+        <p>
+          Salud Pro permite crear tu cuenta, agendar citas y consultar tus
+          recetas. No sustituye una consulta médica ni atiende emergencias.
+        </p>
+        <h3>2. Cuenta</h3>
+        <p>
+          Tu registro queda activo cuando Recepción lo aprueba. Debes dar
+          información verdadera y actualizada, y no compartir tu contraseña.
+        </p>
+        <h3>3. Menores de edad</h3>
+        <p>
+          La cuenta de una persona menor de 18 años debe registrarla y
+          administrarla su madre, padre o responsable legal.
+        </p>
+        <h3>4. Uso indebido</h3>
+        <p>
+          La clínica puede suspender cuentas con datos falsos, suplantación de
+          identidad o acceso no autorizado.
+        </p>
+
+        <h2 id="privacidad">Política de privacidad de datos médicos</h2>
+        <h3>1. Responsable</h3>
+        <p>
+          Clínica Salud Pro, Usulután. Contacto: [correo, teléfono y dirección
+          de la clínica].
+        </p>
+        <h3>2. Datos que recopilamos</h3>
+        <p>
+          Datos de acceso, identificación y contacto, tipo de sangre, alergias,
+          contacto de emergencia, datos del responsable legal, citas y recetas.
+        </p>
+        <h3>3. Para qué los usamos</h3>
+        <p>
+          Para identificarte, brindarte atención médica, gestionar tus citas y
+          mantener tu expediente clínico.
+        </p>
+        <h3>4. Confidencialidad</h3>
+        <p>
+          Tus datos de salud son datos sensibles. Solo accede a ellos el
+          personal autorizado que los necesita, bajo secreto profesional.
+        </p>
+        <h3>5. Con quién se comparten</h3>
+        <p>
+          No vendemos tus datos. Solo se comparten con tu consentimiento o
+          cuando la ley lo exige.
+        </p>
+        <h3>6. Tus derechos</h3>
+        <p>
+          Puedes pedir acceso, rectificación, cancelación, oposición,
+          portabilidad, olvido y limitación de tus datos, o retirar tu
+          consentimiento, ante la clínica y en los plazos de ley. Algunos datos
+          del expediente podrían conservarse por obligación legal.
+        </p>
+        <h3>7. Seguridad y conservación</h3>
+        <p>
+          Aplicamos medidas para proteger tu información y la conservamos el
+          tiempo que exijan la atención médica y la ley.
+        </p>
+        <p>
+          Base legal: Ley para la Protección de Datos Personales de El Salvador
+          y sus reformas.
+        </p>
+      </div>
+      <div class="navegacion-pasos">
+        <button type="button" id="legal-cerrar" class="btn-nav btn-secundario">
+          Cerrar
+        </button>
+        <button type="button" id="legal-aceptar" class="btn-nav btn-primario">
+          Aceptar
+        </button>
+      </div>
+    </dialog>
 
     <script src="../assets/js/Registro_de_paciente.js"></script>
   </body>
