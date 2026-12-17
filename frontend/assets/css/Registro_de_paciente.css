@@ -322,6 +322,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid #14809a; outline-offs
   margin-top: 20px;
   text-decoration: none !important;
 }
+.enlace-legal { border: 0; background: none; padding: 0; font: inherit; font-weight: 800; color: #14708a; text-decoration: underline; cursor: pointer; }
+#dlg-legal { margin: auto; width: min(640px, 92vw); padding: 24px; border: 0; border-radius: 20px; color: #17314a; }
+#dlg-legal::backdrop { background: rgba(7, 48, 76, .7); }
+.legal-texto { max-height: 60vh; overflow-y: auto; padding-right: 8px; line-height: 1.55; font-size: 14px; }
+.legal-texto h2 { font-size: 20px; margin: 8px 0; }
+.legal-texto h3 { font-size: 14px; margin: 12px 0 4px; color: #0e6c8a; }
 
 /* Panel derecho */
 .portada {
