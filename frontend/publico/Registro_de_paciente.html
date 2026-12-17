@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Salud Pro - Crear cuenta</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="../assets/css/Registro_de_paciente.css" />
+  </head>
+  <body>
+    <main class="tarjeta">
+      <section class="acceso">
+        <img
+          class="logo"
+          src="../assets/img/logo_principal.png"
+          alt="Logo de Salud Pro"
+        />
+        <h1>Crea tu cuenta</h1>
+        <p class="ayuda">Completa tu expediente inicial para agendar citas</p>
+
+        <!-- Mensaje de éxito al completar el registro -->
+        <div id="estado-exito" class="mensaje-exito" hidden>
+          <div class="icono-check">✓</div>
+          <h2>¡Solicitud recibida!</h2>
+          <p>Tu registro está en revisión; Recepción lo aprobará pronto.</p>
+          <a href="Inicio_de_sesion.html" class="ingresar btn-volver">Ir a Iniciar sesión</a>
+        </div>
+
+        <form id="form-registro" action="#" method="post" novalidate>
+          <!-- Indicador de pasos -->
+          <div class="progreso" aria-label="Progreso del registro">
+            <div class="progreso-barra">
+              <div class="progreso-relleno" id="progreso-relleno"></div>
+            </div>
+            <div class="progreso-pasos">
+              <span class="paso-indicador activo" data-paso="0">1. Acceso</span>
+              <span class="paso-indicador" data-paso="1">2. Personales</span>
+              <span class="paso-indicador" data-paso="2">3. Médica</span>
+              <span class="paso-indicador" data-paso="3">4. Emergencia</span>
+            </div>
+          </div>
+
+          <!-- SECCIÓN 1: DATOS DE ACCESO -->
+          <div class="paso activo" data-paso="0">
+            <h3 class="seccion-titulo">Datos de acceso</h3>
+            <div class="grid-2">
+              <div class="campo">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+                </svg>
+                <input
+                  type="text"
+                  name="usuario"
+                  placeholder="Usuario"
+                  aria-label="Usuario"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+
+              <div class="campo">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+                <input
+                  type="email"
+                  name="correo"
+                  placeholder="Correo electrónico"
+                  aria-label="Correo electrónico"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="campo">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              <input
+                type="password"
+                id="clave"
+                name="clave"
+                placeholder="Contraseña (mín. 8 caracteres)"
+                aria-label="Contraseña"
+                autocomplete="new-password"
+                required
+              />
+              <button type="button" id="ver">Ver</button>
+            </div>
+          </div>
+
+          <!-- SECCIÓN 2: DATOS PERSONALES -->
+          <div class="paso" data-paso="1">
+            <h3 class="seccion-titulo">Datos personales</h3>
+            <div class="grid-2">
+              <div class="campo">
+                <input
+                  type="text"
+                  name="nombres"
+                  placeholder="Nombres"
+                  aria-label="Nombres"
+                  required
+                />
+              </div>
+
+              <div class="campo">
+                <input
+                  type="text"
+                  name="apellidos"
+                  placeholder="Apellidos"
+                  aria-label="Apellidos"
+                  required
+                />
+              </div>
+
+              <div class="campo">
+                <input
+                  type="text"
+                  name="dui"
+                  id="dui"
+                  placeholder="DUI (00000000-0)"
+                  aria-label="DUI"
+                  maxlength="10"
+                  required
+                />
+              </div>
+
+              <div class="campo campo-etiqueta">
+                <label for="fecha_nacimiento" class="etiqueta-interna">Nacimiento</label>
+                <input
+                  type="date"
+                  id="fecha_nacimiento"
+                  name="fecha_nacimiento"
+                  required
+                />
+              </div>
+
+              <div class="campo">
+                <select name="sexo" aria-label="Sexo" required>
+                  <option value="" disabled selected>Sexo</option>
+                  <option value="F">Femenino</option>
+                  <option value="M">Masculino</option>
+                </select>
+              </div>
+
+              <div class="campo">
+                <input
+                  type="tel"
+                  name="telefono"
+                  id="telefono"
+                  placeholder="Teléfono (0000-0000)"
+                  aria-label="Teléfono"
+                  maxlength="9"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="campo">
+              <input
+                type="text"
+                name="direccion"
+                placeholder="Dirección completa (departamento, municipio, colonia...)"
+                aria-label="Dirección"
+                required
+              />
+            </div>
+
+            <!-- BLOQUE MENOR DE EDAD (junto a datos personales/DUI) -->
+            <div class="bloque-menor">
+              <label class="check-linea">
+                <input type="checkbox" id="es_menor" name="es_menor" />
+                <span>Registro de un menor de edad</span>
+              </label>
+
+              <div id="datos-responsable" class="sub-panel" hidden>
+                <p class="sub-titulo">Datos del responsable legal</p>
+                <div class="campo">
+                  <input
+                    type="text"
+                    name="responsable_nombre"
+                    placeholder="Nombre completo del responsable"
+                    aria-label="Nombre completo del responsable"
+                  />
+                </div>
+
+                <div class="grid-2">
+                  <div class="campo">
+                    <input
+                      type="text"
+                      name="responsable_dui"
+                      placeholder="DUI del responsable (00000000-0)"
+                      aria-label="DUI del responsable"
+                      maxlength="10"
+                    />
+                  </div>
+
+                  <div class="campo">
+                    <select name="responsable_parentesco" aria-label="Parentesco del responsable">
+                      <option value="" disabled selected>Parentesco</option>
+                      <option value="Madre">Madre</option>
+                      <option value="Padre">Padre</option>
+                      <option value="Tutor legal">Tutor legal</option>
+                      <option value="Otro familiar">Otro familiar</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECCIÓN 3: INFORMACIÓN MÉDICA -->
+          <div class="paso" data-paso="2">
+            <h3 class="seccion-titulo">Información médica</h3>
+            <div class="grid-2">
+              <div class="campo">
+                <select name="tipo_sangre" aria-label="Tipo de sangre" required>
+                  <option value="" disabled selected>Tipo de sangre</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                  <option value="No sabe">No sabe</option>
+                </select>
+              </div>
+
+              <div class="campo">
+                <input
+                  type="text"
+                  name="alergias"
+                  id="alergias"
+                  placeholder="Alergias (o escribe 'Ninguna')"
+                  aria-label="Alergias conocidas"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- SECCIÓN 4: CONTACTO DE EMERGENCIA Y ENVÍO -->
+          <div class="paso" data-paso="3">
+            <h3 class="seccion-titulo">Contacto de emergencia</h3>
+            <div class="grid-2">
+              <div class="campo">
+                <input
+                  type="text"
+                  name="emergencia_nombre"
+                  placeholder="Nombre del contacto"
+                  aria-label="Nombre del contacto de emergencia"
+                  required
+                />
+              </div>
+
+              <div class="campo">
+                <input
+                  type="tel"
+                  name="emergencia_telefono"
+                  placeholder="Teléfono de emergencia"
+                  aria-label="Teléfono de emergencia"
+                  maxlength="9"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- CASILLA DE ACEPTACIÓN -->
+            <div class="opciones">
+              <label class="check-linea">
+                <input type="checkbox" id="acepto" name="acepto" required />
+                <span>Acepto los términos de uso y la política de privacidad de datos médicos.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- MENSAJE DE ERROR EN VIVO -->
+          <p id="mensaje-error" class="error-texto" aria-live="polite"></p>
+
+          <!-- BOTONES DE NAVEGACIÓN -->
+          <div class="navegacion-pasos">
+            <button type="button" id="btn-anterior" class="btn-nav btn-secundario" hidden>
+              ← Anterior
+            </button>
+            <button type="button" id="btn-siguiente" class="btn-nav btn-primario">
+              Siguiente →
+            </button>
+            <button type="submit" id="btn-enviar" class="ingresar" hidden>
+              Crear cuenta
+            </button>
+          </div>
+          <p class="tip-teclado">Usa las flechas <strong>←</strong> y <strong>→</strong> o los botones para navegar</p>
+        </form>
+
+        <div class="enlaces-pie">
+          <p class="registro">
+            ¿Ya tienes una cuenta? <a href="Inicio_de_sesion.html">Inicia sesión</a>
+          </p>
+        </div>
+      </section>
+
+      <aside class="portada">
+        <img
+          class="ilustracion"
+          src="../assets/img/doctor_modificado.png"
+          alt="Ilustración médica de Salud Pro"
+        />
+        <span>Ahora en Usulután</span>
+        <h2>Tu consulta, a un clic de distancia.</h2>
+        <p>Agenda tus citas y consulta tus recetas médicas desde un solo lugar.</p>
+      </aside>
+    </main>
+
+    <script src="../assets/js/Registro_de_paciente.js"></script>
+  </body>
+</html>

@@ -62,7 +62,9 @@ form { width: 100%; max-width: 380px; }
 .campo input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; background: transparent; }
 #ver { border: 0; background: none; color: #14708a; font: 700 13px Nunito, Arial, sans-serif; cursor: pointer; }
 
-.opciones { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+
+.opciones { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #475569; }
+.opciones label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
 a { color: #14708a; font-weight: 700; text-decoration: none; }
 a:hover { text-decoration: underline; }
 
